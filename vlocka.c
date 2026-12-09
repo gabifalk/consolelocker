@@ -27,6 +27,7 @@
 #include <unistd.h>
 #include <signal.h>
 #include <pwd.h>
+#include <grp.h>
 #include <errno.h>
 #include <error.h>
 
@@ -110,6 +111,9 @@ main(int argc, char ** argv)
 
 	if (setenv("TERM", "linux", 1) < 0)
 		error(EXIT_FAILURE, errno, "setenv: %s", "TERM");
+
+	if (initgroups(pw->pw_name, pw->pw_gid) < 0)
+		error(EXIT_FAILURE, errno, "initgroups");
 
 	if ((setgid(pw->pw_gid)) < 0)
 		error(EXIT_FAILURE, errno, "setgid");
